@@ -1,6 +1,6 @@
 /* This is a review prototype. See PROTOTYPE-NOTES.txt for sourced vs illustrative values. */
 window.COMMERCE = {
-  purposes: ['Свободное назначение','Торговые','Офисные','Объекты общепита','Образовательные','Спортивные','Медицинские','Производственные','Коммунально-бытовые','Складские'],
+  purposes: ['Парковка','Свободное назначение','Торговые','Офисные','Объекты общепита','Образовательные','Спортивные','Медицинские','Производственные','Коммунально-бытовые','Складские'],
   finishes: ['Без отделки','Предчистовая отделка','С отделкой'],
   propertyClasses: ['Стандарт','Комфорт','Бизнес','Элитный'],
   // Independent of the letter BC class; assign from developer data, without automatic conversion.

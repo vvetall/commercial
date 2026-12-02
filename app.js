@@ -94,7 +94,7 @@ function persistFilters(){
  try{sessionStorage.setItem('commerce-filters',JSON.stringify(applied));sessionStorage.setItem('commerce-view',view);sessionStorage.setItem('commerce-sort',sort);}catch{}
  const q=new URLSearchParams();if(applied.query)q.set('q',applied.query);if(applied.special)q.set('special','1');for(const k of ['regions','purposes','years','developers','finishes','classes'])(applied[k]||[]).forEach(v=>q.append(k,v));for(const k of ['priceMin','priceMax','areaMin','areaMax'])if(applied[k]!=null)q.set(k,applied[k]);history.replaceState(null,'',location.pathname+(q.size?'?'+q:''));
 }
-function updateSummary(key){const values=$$(`input[name="${key}"]:checked`).map(i=>optionLabel(key,i.value));$(`#summary-${key}`).textContent=values.length?values[0]+(values.length>1?' +'+(values.length-1):''):(key==='finishes'?'Любая':'Все');}
+function updateSummary(key){const values=$$(`input[name="${key}"]:checked`).map(i=>optionLabel(key,i.value));$(`#summary-${key}`).textContent=values.length>1?`Выбрано: ${values.length}`:values.length===1?values[0]:(key==='finishes'?'Любая':'Все');}
 function catalog(){
  shell(`<nav class="tabs" aria-label="Раздел каталога"><a class="tab" href="#" data-outside>ИЖС</a><a class="tab" href="#" data-outside>Новостройки</a><a class="tab active" href="index.html" aria-current="page">Коммерция</a></nav>
  <form class="filter-panel" id="filters"><div class="searchbox">${icon('search')}<input name="query" aria-label="Поиск бизнес-центра" placeholder="Название БЦ, город, район, адрес или группа компаний" autocomplete="off"><button type="button" class="search-clear" aria-label="Очистить поиск" hidden>${icon('close')}</button><div id="suggestions" class="suggestions" hidden></div></div>
